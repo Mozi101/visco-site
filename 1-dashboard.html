@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Visco Player · لوحة الرسائل</title>
+<meta name="theme-color" content="#08080A">
+<style>
+  :root{--bg:#08080A;--surface:#111114;--surface2:#17171C;--line:#24242B;--text:#F2F2F4;--muted:#8D8D97;--accent:#FFC53D;--accent-dim:#4A3A12;--danger:#FF8A8A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);min-height:100%}
+  body{font-family:"Cairo","Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif;padding:22px 16px 60px}
+  .wrap{max-width:1060px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .mark{width:36px;height:36px;border-radius:12px;background:var(--accent);color:#141414;display:grid;place-items:center;font-weight:900}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:20px;line-height:1.9}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .narrow{max-width:430px;margin:34px auto}
+  h1{font-size:19px;font-weight:800;margin-bottom:8px}
+  h2{font-size:14px;font-weight:700;margin-bottom:12px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 6px}
+  input,textarea{width:100%;background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 13px;font:inherit;font-size:13.5px}
+  input[type=password],input[type=email]{direction:ltr;text-align:left}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent-dim)}
+  textarea{min-height:92px;line-height:1.7}
+  button{font:inherit;font-size:13.5px;font-weight:700;border-radius:13px;padding:12px 18px;border:1px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer}
+  button.primary{background:var(--accent);color:#141414;border-color:var(--accent)}
+  button:disabled{opacity:.6;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.8}
+  .err{color:var(--danger)}
+  .ok{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media (max-width:860px){.grid{grid-template-columns:1fr}}
+  .switch{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);font-size:13px}
+  .phone{background:#0b0b0e;border:1px solid var(--line);border-radius:22px;padding:14px;max-width:360px;margin:0 auto}
+  .appcard{background:var(--surface2);border:1px solid var(--accent-dim);border-radius:16px;padding:13px}
+  .appcard .head{display:flex;align-items:center;gap:10px}
+  .appcard .ic{width:16px;height:16px;border-radius:5px;background:var(--accent)}
+  .appcard .ttl{font-size:12.5px;font-weight:700;flex:1}
+  .appcard .x{color:var(--muted)}
+  .appcard .body{font-size:11.5px;color:var(--muted);line-height:1.9;margin-top:6px;padding-right:24px}
+  .appcard .cta{display:inline-block;background:var(--accent);color:#141414;font-size:11.5px;font-weight:700;padding:8px 14px;border-radius:12px;margin-top:10px}
+  pre{background:#0c0c0f;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:11.5px;color:#c9c9d2;overflow:auto;direction:ltr;text-align:left}
+  .hidden{display:none !important}
+  .live{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.9;border-top:1px solid var(--line);padding-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="mark">V</span> Visco Player · لوحة الرسائل</div>
+    <button id="signout" class="hidden">خروج</button>
+  </header>
+
+  <section id="gate" class="card narrow hidden">
+    <h1>دخول المالك</h1>
+    <p class="sub">بإيميلك وكلمة سر اللوحة. كلمة السر دي خاصة باللوحة، ومش كلمة سر إيميلك.</p>
+    <label for="email">الإيميل</label>
+    <input id="email" type="email" autocomplete="username" placeholder="name@example.com">
+    <label for="pass">كلمة السر</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="********">
+    <div class="row"><button id="signin" class="primary">دخول</button></div>
+    <div class="hint" id="gateMsg"></div>
+    <div class="hint">كلمة السر بتتبعت لـ Supabase بس عشان تسجّل دخولك، ومش بتتخزن في الصفحة. الجلسة بتقفل لما تقفل التاب.</div>
+  </section>
+
+  <section id="setup" class="card narrow hidden">
+    <h1>حدد كلمة سر اللوحة</h1>
+    <p class="sub">اختار كلمة سر جديدة للوحة Visco، غير كلمة سر إيميلك.</p>
+    <label for="np1">كلمة السر الجديدة</label>
+    <input id="np1" type="password" autocomplete="new-password" placeholder="********">
+    <label for="np2">تأكيد كلمة السر</label>
+    <input id="np2" type="password" autocomplete="new-password" placeholder="********">
+    <div class="row"><button id="savePass" class="primary">احفظ وادخل</button></div>
+    <div class="hint" id="setupMsg"></div>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="sub" id="who"></div>
+    <div class="grid">
+      <div class="card">
+        <h2>الرسالة</h2>
+        <label for="msg">نص الرسالة</label>
+        <textarea id="msg" placeholder="مثال: النسخة الجديدة فيها إصلاح لتشغيل الفيديو."></textarea>
+        <label for="nid">معرّف الرسالة</label>
+        <input id="nid">
+        <div class="hint">غيّر المعرّف مع كل رسالة جديدة، عشان اللي قفل الرسالة القديمة يشوف الجديدة.</div>
+
+        <label class="switch"><input type="checkbox" id="hasUpdate"> الرسالة معاها تحديث وزرار تحميل</label>
+
+        <div id="updateFields" class="hidden">
+          <label for="vcode">رقم الإصدار (versionCode)</label>
+          <input id="vcode" value="3">
+          <label for="vname">اسم الإصدار</label>
+          <input id="vname" value="1.2">
+          <label for="apk">لينك ملف التحديث</label>
+          <input id="apk" placeholder="https://.../Visco-1.2.apk">
+        </div>
+
+        <div class="row">
+          <button id="publish" class="primary">انشر</button>
+          <button id="clear">شيل الرسالة</button>
+        </div>
+        <div class="hint" id="panelMsg"></div>
+        <div class="live" id="liveNow"></div>
+
+        <div class="live" style="margin-top:14px">
+          <div style="font-weight:700;color:#F2F2F4;margin-bottom:2px">كلمة سر اللوحة</div>
+          <label for="cp1">كلمة سر جديدة</label>
+          <input id="cp1" type="password" autocomplete="new-password" placeholder="********">
+          <label for="cp2">تأكيدها</label>
+          <input id="cp2" type="password" autocomplete="new-password" placeholder="********">
+          <div class="row"><button id="changePass">غيّر كلمة السر</button></div>
+          <div class="hint" id="cpMsg"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>شكلها جوه التطبيق</h2>
+          <div class="phone"><div id="preview"></div></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h2>اللي التطبيق بيقراه</h2>
+          <pre id="jsonOut">{}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var SUPABASE = "https://jcspapjakinyqqvbrwrd.supabase.co";
+  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impjc3BhcGpha2lueXFxdmJyd3JkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwOTYwNTYsImV4cCI6MjExMjY3MjA1Nn0.4MdGfp0zhVrvP2EGkF09KmWxI4Hgg-7NqvHgBqvW5l0";
+  var NOTICE_URL = SUPABASE + "/storage/v1/object/public/news/notice-test.json";
+  var KEY = "visco_dash_session";
+
+  var gate = document.getElementById("gate"), setup = document.getElementById("setup"), panel = document.getElementById("panel");
+  var signout = document.getElementById("signout");
+  var email = document.getElementById("email"), pass = document.getElementById("pass");
+  var signinBtn = document.getElementById("signin"), gateMsg = document.getElementById("gateMsg");
+  var np1 = document.getElementById("np1"), np2 = document.getElementById("np2"), savePass = document.getElementById("savePass"), setupMsg = document.getElementById("setupMsg");
+  var panelMsg = document.getElementById("panelMsg"), who = document.getElementById("who"), liveNow = document.getElementById("liveNow");
+  var msg = document.getElementById("msg"), nid = document.getElementById("nid"), hasUpdate = document.getElementById("hasUpdate");
+  var updateFields = document.getElementById("updateFields"), vcode = document.getElementById("vcode"), vname = document.getElementById("vname"), apk = document.getElementById("apk");
+  var preview = document.getElementById("preview"), jsonOut = document.getElementById("jsonOut");
+  var session = null;
+
+  function stamp(){var d=new Date(),p=function(n){return(n<10?"0":"")+n;};return "notice-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes());}
+  nid.value = stamp();
+
+  function save(s){ session = s; try { if (s) sessionStorage.setItem(KEY, JSON.stringify(s)); else sessionStorage.removeItem(KEY); } catch(e){} }
+  function load(){ try { var raw = sessionStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; } catch(e){ return null; } }
+
+  function authPost(path, body, token){
+    return fetch(SUPABASE + "/auth/v1/" + path, {
+      method: "POST",
+      headers: { apikey: ANON, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function(r){ return r.text().then(function(t){ var d = t ? JSON.parse(t) : {}; if (!r.ok) throw new Error(d.error_description || d.msg || d.message || ("HTTP " + r.status)); return d; }); });
+  }
+
+  function userPut(body, token){
+    return fetch(SUPABASE + "/auth/v1/user", {
+      method: "PUT",
+      headers: { apikey: ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function(r){ return r.text().then(function(t){ var d = t ? JSON.parse(t) : {}; if (!r.ok) throw new Error(d.error_description || d.msg || d.message || ("HTTP " + r.status)); return d; }); });
+  }
+
+  function rpc(fn, body){
+    return fetch(SUPABASE + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { apikey: ANON, Authorization: "Bearer " + (session ? session.access_token : ""), "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function(r){ return r.text().then(function(t){ if (!r.ok) throw new Error(t || ("HTTP " + r.status)); return t ? JSON.parse(t) : {}; }); });
+  }
+
+  function writeNotice(obj){
+    return fetch(SUPABASE + "/storage/v1/object/news/notice-test.json", {
+      method: "POST",
+      headers: {
+        apikey: ANON,
+        Authorization: "Bearer " + (session ? session.access_token : ""),
+        "Content-Type": "application/json",
+        "cache-control": "no-cache",
+        "x-upsert": "true"
+      },
+      body: JSON.stringify(obj)
+    }).then(function(r){ return r.text().then(function(t){ if (!r.ok) throw new Error(t || ("HTTP " + r.status)); return t ? JSON.parse(t) : {}; }); });
+  }
+
+  function only(el){
+    [gate, setup, panel].forEach(function(s){ s.classList.add("hidden"); });
+    el.classList.remove("hidden");
+    signout.classList.toggle("hidden", el !== panel);
+  }
+
+  function showGate(message){
+    only(gate); gateMsg.className = "hint err"; gateMsg.textContent = message || "";
+  }
+
+  function showPanel(){
+    only(panel);
+    who.textContent = "داخل باسم " + (session && session.user && session.user.email ? session.user.email : "");
+    render(); refreshLive();
+  }
+
+  function refreshLive(){
+    fetch(NOTICE_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var bits = [];
+        if (d && d.message) bits.push("رسالة: " + d.message);
+        if (d && d.versionCode > 0) bits.push("تحديث " + (d.versionName || "") + " (كود " + d.versionCode + ")");
+        liveNow.textContent = bits.length ? ("المنشور دلوقتي · " + bits.join(" · ")) : "مفيش رسالة منشورة دلوقتي، التطبيق مش بيعرض حاجة.";
+      })
+      .catch(function(){ liveNow.textContent = "مش قادر أقرا المنشور دلوقتي."; });
+  }
+
+  function claimThenPanel(){
+    return rpc("visco_owner_claim", {}).then(function(){ showPanel(); }).catch(function(err){
+      save(null); showGate("الإيميل ده مش مالك اللوحة.");
+      throw err;
+    });
+  }
+
+  function payload(){
+    return {
+      id: nid.value.trim(),
+      versionCode: hasUpdate.checked ? (parseInt(vcode.value, 10) || 0) : 0,
+      versionName: hasUpdate.checked ? vname.value.trim() : "",
+      apkUrl: hasUpdate.checked ? apk.value.trim() : "",
+      message: msg.value.trim()
+    };
+  }
+
+  function esc(s){ return String(s||"").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function render(){
+    var p = payload(), newer = hasUpdate.checked && p.apkUrl && p.versionCode > 0;
+    if (!p.message && !newer) { preview.innerHTML = '<div style="color:#8D8D97;font-size:12px;text-align:center;padding:18px 0">مفيش حاجة هتظهر. اكتب رسالة أو فعّل التحديث.</div>'; }
+    else {
+      var h = '<div class="appcard"><div class="head"><span class="ic"></span><span class="ttl">' + (newer ? ("تحديث " + esc(p.versionName) + " متاح") : "رسالة من أحمد") + '</span><span class="x">✕</span></div>';
+      if (p.message) h += '<div class="body">' + esc(p.message) + '</div>';
+      if (newer) h += '<div class="cta">نزّل التحديث</div>';
+      h += '</div>';
+      preview.innerHTML = h;
+    }
+    jsonOut.textContent = JSON.stringify(p, null, 2);
+  }
+
+  signinBtn.addEventListener("click", function(){
+    var e = email.value.trim(), p = pass.value;
+    if (!e || !p) { gateMsg.className = "hint err"; gateMsg.textContent = "اكتب الإيميل وكلمة السر."; return; }
+    signinBtn.disabled = true;
+    gateMsg.className = "hint"; gateMsg.textContent = "بندخل…";
+    authPost("token?grant_type=password", { email: e, password: p })
+      .then(function(d){
+        if (!d.access_token) throw new Error("محتاج تأكيد الإيميل");
+        save({ access_token: d.access_token, refresh_token: d.refresh_token || "", user: d.user });
+        pass.value = "";
+        return claimThenPanel();
+      })
+      .catch(function(err){ if (err && err.message) { gateMsg.className = "hint err"; gateMsg.textContent = "مش عارف: " + err.message; } })
+      .then(function(){ signinBtn.disabled = false; });
+  });
+
+  savePass.addEventListener("click", function(){
+    if (!session || !session.access_token) { showGate("الجلسة خلصت، افتح اللينك تاني."); return; }
+    if (np1.value.length < 8) { setupMsg.className = "hint err"; setupMsg.textContent = "خليها ٨ حروف على الأقل."; return; }
+    if (np1.value !== np2.value) { setupMsg.className = "hint err"; setupMsg.textContent = "كلمتين السر مش زي بعض."; return; }
+    savePass.disabled = true;
+    setupMsg.className = "hint"; setupMsg.textContent = "بنحفظ…";
+    userPut({ password: np1.value }, session.access_token)
+      .then(function(){ np1.value = ""; np2.value = ""; return claimThenPanel(); })
+      .catch(function(err){ setupMsg.className = "hint err"; setupMsg.textContent = "مش عارف: " + err.message; })
+      .then(function(){ savePass.disabled = false; });
+  });
+
+  document.getElementById("publish").addEventListener("click", function(){
+    var p = payload();
+    if (!p.message && !(p.apkUrl && p.versionCode > 0)) { panelMsg.className = "hint err"; panelMsg.textContent = "اكتب رسالة أو فعّل التحديث الأول."; return; }
+    panelMsg.className = "hint"; panelMsg.textContent = "بننشر…";
+    writeNotice(p)
+      .then(function(){ panelMsg.className = "hint ok"; panelMsg.textContent = "اتنشرت. التطبيق بيقراها أول ما يفتح."; refreshLive(); })
+      .catch(function(err){ panelMsg.className = "hint err"; panelMsg.textContent = "مرفوض: " + err.message; });
+  });
+
+  document.getElementById("clear").addEventListener("click", function(){
+    panelMsg.className = "hint"; panelMsg.textContent = "بنشيل…";
+    writeNotice({ id: "", versionCode: 0, versionName: "", apkUrl: "", message: "" })
+      .then(function(){ panelMsg.className = "hint ok"; panelMsg.textContent = "اتشالت. التطبيق مش هيعرض حاجة."; refreshLive(); })
+      .catch(function(err){ panelMsg.className = "hint err"; panelMsg.textContent = "مرفوض: " + err.message; });
+  });
+
+  document.getElementById("changePass").addEventListener("click", function(){
+    var cp1 = document.getElementById("cp1"), cp2 = document.getElementById("cp2"), cpMsg = document.getElementById("cpMsg");
+    if (cp1.value.length < 8) { cpMsg.className = "hint err"; cpMsg.textContent = "خليها ٨ حروف على الأقل."; return; }
+    if (cp1.value !== cp2.value) { cpMsg.className = "hint err"; cpMsg.textContent = "كلمتين السر مش زي بعض."; return; }
+    cpMsg.className = "hint"; cpMsg.textContent = "بنغيّر…";
+    userPut({ password: cp1.value }, session.access_token)
+      .then(function(){ cp1.value = ""; cp2.value = ""; cpMsg.className = "hint ok"; cpMsg.textContent = "اتغيرت. استخدمها في الدخول الجاي."; })
+      .catch(function(err){ cpMsg.className = "hint err"; cpMsg.textContent = "مش عارف: " + err.message; });
+  });
+
+  signout.addEventListener("click", function(){ save(null); showGate(""); });
+
+  [msg, nid, vcode, vname, apk].forEach(function(el){ el.addEventListener("input", render); });
+  hasUpdate.addEventListener("change", function(){ updateFields.classList.toggle("hidden", !hasUpdate.checked); render(); });
+
+  var hash = window.location.hash ? window.location.hash.slice(1) : "";
+  var params = {};
+  hash.split("&").forEach(function(kv){ var i = kv.indexOf("="); if (i > 0) params[decodeURIComponent(kv.slice(0,i))] = decodeURIComponent(kv.slice(i+1).replace(/\+/g," ")); });
+
+  if (params.error) {
+    try { history.replaceState(null, "", window.location.pathname); } catch(e){}
+    showGate("اللينك مش صالح أو انتهت صلاحيته.");
+  } else if (params.token_hash) {
+    try { history.replaceState(null, "", window.location.pathname); } catch(e){}
+    only(setup);
+    setupMsg.className = "hint"; setupMsg.textContent = "بنتحقق من اللينك…";
+    authPost("verify", { type: params.type || "recovery", token_hash: params.token_hash })
+      .then(function(d){
+        if (!d.access_token) throw new Error("اللينك مش صالح");
+        save({ access_token: d.access_token, refresh_token: d.refresh_token || "", user: d.user });
+        setupMsg.className = "hint"; setupMsg.textContent = "";
+      })
+      .catch(function(err){ showGate("اللينك مش صالح أو انتهت صلاحيته."); });
+  } else {
+    session = load();
+    if (session && session.access_token) { showPanel(); } else { showGate(""); }
+  }
+})();
+</script>
+</body>
+</html>
