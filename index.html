@@ -37,13 +37,13 @@ a{color:inherit}
          text-transform:uppercase;color:var(--muted)}
 .eyebrow b{color:var(--gold);font-weight:600}
 
-/* ---------- credit strip ---------- */
+
 .credit{background:var(--surface);border-bottom:1px solid var(--line);font-size:.72rem;color:var(--muted);
         letter-spacing:.08em;text-align:center;padding:7px 16px;
         font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
 .credit b{color:var(--ink);font-weight:600}
 
-/* ---------- nav ---------- */
+
 .nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
      background:color-mix(in srgb, var(--bg) 82%, transparent);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:14px;height:68px}
@@ -57,7 +57,7 @@ a{color:inherit}
       transition:border-color .25s,color .25s}
 .lang:hover{border-color:var(--line-strong)}
 
-/* ---------- buttons ---------- */
+
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;
      font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;
      transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,border-color .25s}
@@ -67,7 +67,7 @@ a{color:inherit}
 .btn-ghost:hover{border-color:var(--line-strong)}
 .btn svg{width:18px;height:18px}
 
-/* ---------- hero ---------- */
+
 .hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,80px);position:relative}
 .hero::before{content:"";position:absolute;inset-inline-end:-10%;top:-10%;width:60%;height:80%;
   background:radial-gradient(closest-side, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%);filter:blur(10px);pointer-events:none}
@@ -87,7 +87,7 @@ a{color:inherit}
   display:flex;align-items:center;gap:8px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
 .hero .badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:block}
 
-/* ---------- section shell ---------- */
+
 section{padding:clamp(56px,8vw,104px) 0}
 .head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(26px,4vw,44px)}
 .head h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;margin:0;line-height:1.2}
@@ -96,7 +96,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .head>div{min-width:0}
 .rule{height:1px;background:var(--line);border:0;margin:0}
 
-/* ---------- features ---------- */
+
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 24px;
       transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
@@ -107,14 +107,14 @@ section{padding:clamp(56px,8vw,104px) 0}
 .card h3{margin:0 0 6px;font-size:1.06rem;font-weight:700}
 .card p{margin:0;color:var(--muted);font-size:.94rem;line-height:1.7}
 
-/* ---------- shots ---------- */
+
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .strip .phone{padding:7px;border-radius:26px}
 .strip .phone img{border-radius:20px}
 .strip figure{margin:0}
 .strip figcaption{margin-top:12px;font-size:.82rem;color:var(--muted);text-align:center}
 
-/* ---------- themes ---------- */
+
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
 @media(min-width:1000px){.themes{grid-template-columns:repeat(9,1fr)}}
 .sw{aspect-ratio:1;border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;
@@ -126,13 +126,13 @@ section{padding:clamp(56px,8vw,104px) 0}
 .sw:hover{transform:translateY(-3px)}
 .sw.is-on{outline:2px solid var(--gold);outline-offset:2px}
 
-/* ---------- cta ---------- */
+
 .cta{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(34px,6vw,64px);
      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .cta h2{margin:0;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800;line-height:1.25}
 .cta p{margin:8px 0 0;color:var(--muted)}
 
-/* ---------- footer ---------- */
+
 footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:.88rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
 footer a{text-decoration:none}
@@ -142,12 +142,12 @@ footer .credit-line{display:block;width:100%;font-size:.74rem;letter-spacing:.08
   font-family:-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:10px;border-top:1px solid var(--line);margin-top:8px}
 footer .credit-line b{color:var(--ink);font-weight:600}
 
-/* ---------- motion ---------- */
+
 .reveal{opacity:0;transform:translateY(16px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}.btn:hover{transform:none}}
 
-/* ---------- phone layout ---------- */
+
 @media (max-width:620px){.features{grid-template-columns:1fr}}
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;gap:36px}
@@ -374,7 +374,7 @@ ar:{title:"Visco Player — مشغل موسيقى وفيديو من غير نت"
  "shot.home.alt":"مكتبة الأغاني","shot.player.alt":"شاشة التشغيل","shot.curve.alt":"الغلاف المنحني","shot.themes.alt":"شبكة الثيمات في الإعدادات",
  "themes.title":"١٧ ثيم وأشكال جديدة","themes.sub":"من الـ Dark للـ Mist، كل واحد بشخصيته",
  "cta.title":"جاهز تسمع؟","cta.p":"نزّل التطبيق، وافتح مكتبتك زي ما هي.","cta.btn":"نزّل Visco Player",
- "footer.made":"Visco Player · 2026 · صُنع في القاهرة","footer.privacy":"سياسة الخصوصية"},
+ "footer.made":"Visco Player · 2026 · Made in EGYPT","footer.privacy":"سياسة الخصوصية"},
 en:{title:"Visco Player — a music and video player that works offline",
  "nav.features":"Features","nav.themes":"Themes","nav.download":"Get it",
  "hero.title":"Your music and videos,<br>looking the way <em>they should</em>.",
