@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visco Player · دخول المالك</title>
+<meta name="theme-color" content="#08080A">
+<style>
+  :root{
+    --bg:#08080A; --surface:#111114; --surface2:#17171C; --line:#24242B;
+    --text:#F2F2F4; --muted:#8D8D97; --accent:#FFC53D; --accent-dim:#4A3A12;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);min-height:100%}
+  body{
+    font-family:"Cairo","Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(900px 520px at 50% -10%, rgba(255,197,61,.07), transparent 70%), var(--bg);
+  }
+  .card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 22px 22px}
+  .brand{display:flex;align-items:center;gap:11px;margin-bottom:22px}
+  .mark{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#141414;display:grid;place-items:center;font-weight:900;font-size:17px}
+  .name{font-weight:800;font-size:17px;letter-spacing:.2px}
+  h1{font-size:19px;font-weight:800;margin-bottom:8px}
+  p.lead{color:var(--muted);font-size:13px;line-height:1.9;margin-bottom:20px}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+  input{width:100%;background:var(--surface2);border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:12px 13px;font:inherit;font-size:14px;direction:ltr;text-align:left}
+  input:focus{outline:none;border-color:var(--accent-dim)}
+  button{margin-top:14px;width:100%;font:inherit;font-size:14px;font-weight:700;border-radius:13px;
+    padding:13px 18px;border:1px solid var(--line);background:var(--surface2);color:var(--muted);cursor:not-allowed}
+  .note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;line-height:1.9}
+  .en{margin-top:10px;color:var(--muted);font-size:11.5px;line-height:1.8;direction:ltr;text-align:left}
+  .back{display:inline-block;margin-top:18px;color:var(--accent);text-decoration:none;font-size:12.5px}
+  .back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="mark">V</span><span class="name">Visco Player</span></div>
+
+    <h1>دخول المالك</h1>
+    <p class="lead">الصفحة دي مخصصة لصاحب التطبيق عشان يدير رسائل التطبيق. الدخول لسه مش متفعّل.</p>
+
+    <label for="email">الإيميل</label>
+    <input id="email" type="email" autocomplete="email" placeholder="name@example.com" disabled>
+    <button type="button" disabled>ابعت لينك الدخول</button>
+
+    <div class="note">
+      مفيش أي بيانات هنا، ومفيش أي حاجة بتتقري أو بتتغير من الصفحة دي.
+      أول ما يتم تفعيل الدخول، هيتفتح لك محرر الرسائل بعد التأكيد من الإيميل.
+    </div>
+    <div class="en">Owner sign-in for the Visco Player app messages. Sign-in is not enabled yet. This page holds no data and changes nothing.</div>
+
+    <a class="back" href="/visco-site/">رجوع للموقع</a>
+  </main>
+</body>
+</html>
